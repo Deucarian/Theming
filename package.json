@@ -1,11 +1,11 @@
 {
   "name": "com.deucarian.theming",
-  "displayName": "Deucarian Theming",
+  "displayName": "KernKit Theming",
   "version": "1.14.0",
   "unity": "2022.3",
-  "description": "Designer-friendly ScriptableObject theming for Deucarian Unity projects.",
+  "description": "Designer-friendly ScriptableObject theming for Unity projects using KernKits.",
   "keywords": [
-    "deucarian",
+    "kernkit", "kernkits",
     "theme",
     "theming",
     "palette",

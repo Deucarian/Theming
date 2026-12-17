@@ -1,6 +1,6 @@
 {
   "packageId": "com.deucarian.theming",
-  "displayName": "Deucarian Theming",
+  "displayName": "KernKit Theming",
   "samplePolicy": "playable-scene",
   "ownedCapabilities": [
     "runtime-theming",
