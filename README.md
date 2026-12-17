@@ -1,8 +1,8 @@
-# Deucarian Theming
+# KernKit Theming
 
 ## Asset selection and project defaults
 
-Theming and Audio Palette Lab start from the configured project theme/audio or the bundled Deucarian defaults. Package assets are read-only. Customize creates a project-owned copy, including editable palettes, modes and style profiles; shared roles, fonts and audio clips stay referenced. Choosing a draft in a lab does not implicitly apply it to runtime. Project setup remains the explicit place to select project defaults.
+Theming and Audio Palette Lab start from the configured project theme/audio or the bundled defaults. Package assets are read-only. Customize creates a project-owned copy, including editable palettes, modes and style profiles; shared roles, fonts and audio clips stay referenced. Choosing a draft in a lab does not implicitly apply it to runtime. Project setup remains the explicit place to select project defaults.
 
 Visual palettes and Audio palettes retain their tab, selection, composer choices and definition inputs through script reloads. Palette edits remain Unity assets with Undo; reload recovery never silently saves or activates them. Package sandbox previews can read `DeucarianEditorThemePreview.Capture()` to follow the selected Light/Dark mode and unsaved composer style, with `IsDraft` identifying a selection that differs from the project default.
 
@@ -83,7 +83,7 @@ The caller retains a typed identity, without a reference to the definition asset
 
 Open **Theming > Project setup** in the Control Center. Theming includes both visual styling and audio; either can be enabled independently. This does not change the Control Center's appearance.
 
-- **Visual styling off:** package visual adapters do not apply Deucarian palettes. Notification rows restore their authored colors/typography and XR theme bridges release their scoped outputs. Other existing adapters do not universally restore previously applied values: change project adoption before entering Play Mode when using those adapters.
+- **Visual styling off:** package visual adapters do not apply KernKit palettes. Notification rows restore their authored colors/typography and XR theme bridges release their scoped outputs. Other existing adapters do not universally restore previously applied values: change project adoption before entering Play Mode when using those adapters.
 - **Audio on:** themed players use their explicit overrides/providers first, then the project's audio palette set and experience. Apps can keep their own visuals while using semantic button, keyboard and warning sounds.
 - **Audio off:** themed players reject new cues, including direct overrides, and stop their active voices. This does not mute unrelated application audio.
 - **Connected in this app:** checks reflect loaded button adapters or successful cue observations in loaded scenes, not the existence of palette assets. Hover a connection for its evidence; run the app and exercise dynamic integrations to verify them.
@@ -134,7 +134,7 @@ Current package version: `1.14.0` (requires Editor `1.15.0`).
 
 ## When not to use it
 
-- Do not use Theming for Deucarian editor chrome; `com.deucarian.editor` owns editor shell styling.
+- Do not use Theming for KernKits editor chrome; `com.deucarian.editor` owns editor shell styling.
 - Do not use Theming as a generic UI framework, layout system, package installer, diagnostics package, or registry source.
 - Do not add package-specific gameplay roles as built-ins unless they belong to the generic theming domain.
 
@@ -171,9 +171,9 @@ Requires Unity 2022.3 or newer.
 
 Recommended workflow:
 
-1. Open **Deucarian Control Center > Experience > Theme Manager** and choose **Create Theme Family**.
+1. Open **KernKits Control Center > Experience > Theme Manager** and choose **Create Theme Family**.
 2. Edit the generated light and dark palette assets.
-3. Open **Deucarian Control Center > Experience > Theme Manager**, choose the Theme Family, Mode, and Visual Style you want, review the live preview, then click **Activate**. Activation updates the project runtime default and synchronizes loaded scene providers together.
+3. Open **KernKits Control Center > Experience > Theme Manager**, choose the Theme Family, Mode, and Visual Style you want, review the live preview, then click **Activate**. Activation updates the project runtime default and synchronizes loaded scene providers together.
 
 Done.
 
@@ -183,7 +183,7 @@ Done.
 2. Add `UnityAudioOneShotOutput` and `DeucarianThemeAudioPlayer` to a composition object.
 3. Set `UseProviderExperience` or assign an explicit `ExperienceOverride`. XR hosts must select `XR` explicitly even when the player platform is Android.
 4. Request semantic roles such as `deucarian.ui.audio.activate`, `deucarian.input.audio.key`, or `deucarian.feedback.audio.warning`.
-5. Open **Deucarian Control Center > Experience > Audio Palette Lab** to inspect Default, XR, WebGL, Desktop, and Mobile without changing Unity build target.
+5. Open **KernKits Control Center > Experience > Audio Palette Lab** to inspect Default, XR, WebGL, Desktop, and Mobile without changing Unity build target.
 
 The Lab keeps platform/context and playback actions visible while content scrolls.
 Start with **Use project palette**, **Browse palettes**, or **Try package defaults**.
@@ -197,7 +197,7 @@ Interaction sources may pass `DeucarianAudioPlaybackModifiers.FromIntensity(...)
 to `PlayRole` or `PlayRoleById`. This scales the palette-authored volume and pitch
 for values such as press velocity while preserving the selected platform cue.
 
-The bundled palettes intentionally use one canonical Deucarian key-click clip for
+The bundled palettes intentionally use one canonical KernKit key-click clip for
 every semantic role and platform. Role-specific volume and pitch ranges provide
 subtle distinction without changing the underlying sound. Projects can replace
 any role or platform cue in the Audio Palette Lab.
@@ -219,7 +219,7 @@ The two palettes are the main editable assets. Concrete theme variants, the fami
 
 Long theming lists in palette, role-library, theme-pack, and UI Toolkit inspectors include case-insensitive search and role-category filtering. Multiple search terms are combined, matching entries remain directly editable and removable, and clearing the filter restores Unity's normal add and reorder controls. Filtering is inspector-only and never changes asset ordering or values by itself.
 
-The Theming workflow is registered explicitly with Deucarian Control Center:
+The Theming workflow is registered explicitly with KernKits Control Center:
 
 - **Open Theme Manager**
 - **Create Theme Family**
@@ -268,7 +268,7 @@ Works with:
 
 Does not own:
 
-- Deucarian editor chrome styling,
+- KernKits editor chrome styling,
 - generic UI layout frameworks,
 - package installation or registry governance,
 - diagnostics ownership or telemetry.
@@ -277,7 +277,7 @@ Does not own:
 
 This package uses `com.deucarian.logging`.
 
-Theming diagnostics use stable package categories: `Theming`, `Theming.Editor`, and `Theming.UIToolkit`. Configure Deucarian Logging filters by category and level to isolate runtime theme-target warnings, editor workflow messages, or UI Toolkit adapter output. Entries flow through the shared ring buffer for recent-diagnostic inspection and remain compatible with future telemetry sinks.
+Theming diagnostics use stable package categories: `Theming`, `Theming.Editor`, and `Theming.UIToolkit`. Configure KernKit Logging filters by category and level to isolate runtime theme-target warnings, editor workflow messages, or UI Toolkit adapter output. Entries flow through the shared ring buffer for recent-diagnostic inspection and remain compatible with future telemetry sinks.
 
 ## What gets created automatically
 
@@ -349,7 +349,7 @@ Keep product-specific semantic roles in that product or in its own theme pack.
 
 Packages that need their own semantic roles can provide a `DeucarianThemePack` instead of writing package-specific theme menus. A paired pack describes explicit light/dark role colors, both palette/theme variants, family metadata, and the shared default visual style. Editor tooling can import or repair it with `DeucarianThemePackAssetFactory.CreateOrRepairThemePackAssets(...)` and can create family-aware runtime settings with `CreateOrRepairRuntimeSettings(...)`. Legacy single-theme pack configuration remains supported.
 
-Theme packs should keep product-specific role IDs in the owning package, for example `reportviewer.navigation.active`. Deucarian Theming owns the generic import and repair mechanism; it should not absorb every package's domain-specific role names as built-ins.
+Theme packs should keep product-specific role IDs in the owning package, for example `reportviewer.navigation.active`. KernKit Theming owns the generic import and repair mechanism; it should not absorb every package's domain-specific role names as built-ins.
 
 ## Visual styles
 
@@ -410,7 +410,7 @@ Most projects can start with the built-in minimal roles and add custom roles onl
 Add `DeucarianUIToolkitThemeApplier` to the same GameObject as a `UIDocument`, or assign a UIDocument explicitly.
 
 Use `DeucarianUIToolkitThemeTypography.Apply(...)` when a runtime-created visual tree
-should inherit the font selected by the current Deucarian visual style. The adapter
+should inherit the font selected by the current Kernwerken visual style. The adapter
 bridges the typography profile's TextMesh Pro font source to UI Toolkit's
 `unityFont` property and honors a nearby provider's style override when a component
 context is supplied. `ApplyStyle(...)` supports consumers that already resolved a
@@ -567,7 +567,7 @@ git diff --check
 ## Architecture / Contributor Notes
 
 - [AGENTS.md](AGENTS.md) contains repository-specific ownership and Codex guidance.
-- Deucarian architecture rules live in [Package Registry](https://github.com/Deucarian/Package-Registry/blob/develop/ARCHITECTURE.md).
+- KernKits architecture rules live in [Package Registry](https://github.com/Deucarian/Package-Registry/blob/develop/ARCHITECTURE.md).
 - Capability ownership is tracked in [CAPABILITY_OWNERSHIP.md](https://github.com/Deucarian/Package-Registry/blob/develop/CAPABILITY_OWNERSHIP.md).
 
 ## License
